@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pollería Karitos | El Verdadero Sabor a la Brasa</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces para títulos apetitosos y Plus Jakarta Sans para lectura moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Librería QRCode.js ligera para generar códigos QR escaneables al instante -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            carbon: {
+              950: '#0D0907',
+              900: '#16100C',
+              800: '#231914',
+              700: '#33241D',
+            },
+            brasa: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            dorado: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            },
+            crema: {
+              50: '#FFFDF9',
+              100: '#FEF7EC',
+              200: '#FDECD2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y efectos temáticos de Pollería Karitos */
+    body {
+      background-color: #0D0907;
+      color: #FFFDF9;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de carbón y resplandor de brasa */
+    .bg-ember-radial {
+      background: radial-gradient(circle at 50% 60%, rgba(234, 88, 12, 0.24) 0%, rgba(185, 28, 28, 0.12) 35%, rgba(13, 9, 7, 0.96) 75%);
+    }
+
+    .bg-grill-pattern {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 2px,
+        transparent 2px,
+        transparent 18px
+      );
+    }
+
+    /* Animación de brillo dorado en textos */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Efecto de brillo calórico / latido de brasa */
+    @keyframes emberPulse {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(249, 115, 22, 0.35), 0 0 60px rgba(220, 38, 38, 0.15);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(250, 204, 21, 0.5), 0 0 85px rgba(249, 115, 22, 0.3);
+      }
+    }
+
+    .ember-glow {
+      animation: emberPulse 3.5s infinite ease-in-out;
+    }
+
+    /* Animación de humo ascendente */
+    @keyframes smokeRise {
+      0% {
+        transform: translateY(20px) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.25;
+      }
+      70% {
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateY(-140px) scale(1.6) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    .smoke-wisp {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 237, 213, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: smokeRise 7s infinite ease-out;
+    }
+
+    /* Rotación suave tipo spiedo / horno de pollo a la brasa */
+    @keyframes slowRotisserie {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .rotisserie-ring {
+      animation: slowRotisserie 28s linear infinite;
+    }
+
+    /* Tarjetas del menú con zoom y borde dorado al pasar el cursor */
+    .menu-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(250, 204, 21, 0.65);
+      box-shadow: 0 18px 40px -12px rgba(234, 88, 12, 0.35), 0 0 20px rgba(250, 204, 21, 0.15);
+    }
+
+    .menu-card:hover .menu-img {
+      transform: scale(1.08);
+    }
+
+    .menu-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Animación de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar personalizado cálido */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0907;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7C2D12;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EA580C;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brasa-600 selection:text-white">
+
+  <!-- CANVAS DE CHISPAS Y ASCUAS FLOTANTES EN EL FONDO -->
+  <canvas id="emberCanvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-carbon-950/80 backdrop-blur-md border-b border-orange-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo Pollería Karitos -->
+      <a href="#inicio" class="flex items-center gap-2 sm:gap-3 group">
+        <!-- Logo en imagen responsiva -->
+        <img src="logo-karitos.png" alt="Logo Pollería Karitos" class="h-14 sm:h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
+        <div>
+          <span class="font-display font-black text-lg sm:text-xl tracking-tight text-crema-50 block leading-none">
+            Pollería <span class="text-dorado-400">Karitos</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-brasa-400 font-semibold">Brasas &amp; Sazón</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-crema-100/85">
+        <a href="#inicio" class="hover:text-dorado-400 transition-colors">Inicio</a>
+        <a href="#promociones" class="hover:text-dorado-400 transition-colors flex items-center gap-1.5">
+          <span>Promos</span>
+          <span class="px-2 py-0.5 text-[10px] rounded-full bg-red-600 text-white font-bold animate-pulse">HOT</span>
+        </a>
+        <a href="#carta" class="hover:text-dorado-400 transition-colors">Nuestra Carta</a>
+        <a href="#nosotros" class="hover:text-dorado-400 transition-colors">El Secreto</a>
+        <a href="#ubicacion" class="hover:text-dorado-400 transition-colors">Ubícanos</a>
+      </nav>
+
+      <!-- Botones de Acción -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botón Modal Carta QR -->
+        <button onclick="openQrModal()" title="Ver Carta QR para mesas" class="flex items-center gap-2 bg-carbon-800 hover:bg-carbon-700 border border-dorado-400/35 text-dorado-300 font-bold px-3.5 py-2.5 rounded-2xl transition-all active:scale-95 cursor-pointer">
+          <i class="fa-solid fa-qrcode text-base"></i>
+          <span class="hidden lg:inline text-sm">Carta QR</span>
+        </button>
+
+        <button onclick="toggleCart()" class="relative flex items-center gap-2.5 bg-gradient-to-r from-brasa-600 to-red-700 hover:from-brasa-500 hover:to-red-600 text-white font-bold px-4 py-2.5 rounded-2xl shadow-lg shadow-brasa-600/30 transition-all active:scale-95 cursor-pointer">
+          <i class="fa-solid fa-bag-shopping text-dorado-300"></i>
+          <span class="hidden sm:inline text-sm">Mi Pedido</span>
+          <span id="cartBadge" class="bg-dorado-400 text-carbon-950 text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Botón menú móvil -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-carbon-800 border border-orange-500/20 text-crema-100 hover:text-dorado-400">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="hidden md:hidden bg-carbon-900 border-b border-orange-500/20 px-4 pt-3 pb-6 space-y-3">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-carbon-800 font-semibold">Inicio</a>
+      <a href="#promociones" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-carbon-800 font-semibold text-dorado-400">Promociones de Fuego</a>
+      <a href="#carta" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-carbon-800 font-semibold">Nuestra Carta</a>
+      <a href="#nosotros" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-carbon-800 font-semibold">El Secreto de Karitos</a>
+      <a href="#ubicacion" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-carbon-800 font-semibold">Horarios y Ubicación</a>
+      <button onclick="toggleMobileMenu(); openQrModal();" class="w-full text-left py-2.5 px-3 rounded-xl bg-carbon-800 border border-dorado-400/30 text-dorado-300 font-bold flex items-center gap-2">
+        <i class="fa-solid fa-qrcode"></i> Ver / Imprimir Carta QR
+      </button>
+    </div>
+  </header>
+
+  <!-- SECCIÓN HERO (PORTADA CON BRASAS Y HUMO) -->
+  <section id="inicio" class="relative min-h-screen pt-28 pb-16 flex items-center bg-ember-radial bg-grill-pattern overflow-hidden">
+    <!-- Efectos de humo sutiles -->
+    <div class="smoke-wisp w-48 h-48 bottom-12 left-1/4" style="animation-delay: 0s;"></div>
+    <div class="smoke-wisp w-64 h-64 bottom-20 right-1/4" style="animation-delay: 2.4s;"></div>
+    <div class="smoke-wisp w-40 h-40 bottom-8 left-1/2" style="animation-delay: 4.5s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Texto Principal -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-carbon-800/90 border border-dorado-400/30 text-dorado-300 text-xs sm:text-sm font-bold tracking-wide shadow-md">
+            <i class="fa-solid fa-fire text-brasa-500 animate-bounce"></i>
+            <span>HORNO A CARBÓN DE ALGARROBO • 100% JUGOSO</span>
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight">
+            El Pollo a la Brasa que <span class="text-gold-gradient">Enciende</span> tu Antojo
+          </h1>
+
+          <p class="text-crema-100/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            En <strong class="text-dorado-400">Pollería Karitos</strong> doramos cada pollo lentamente al calor de nuestras brasas con aderezo secreto de la casa, papas crocantes y cremas artesanales irresistibles.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#carta" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-dorado-400 via-brasa-500 to-red-600 text-carbon-950 font-extrabold text-base shadow-xl shadow-brasa-600/30 hover:brightness-110 transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Ver Carta y Pedir</span>
+            </a>
+            <a href="#promociones" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-carbon-800/90 hover:bg-carbon-700 border border-orange-500/30 text-crema-50 font-bold text-base transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-bolt text-dorado-400"></i>
+              <span>Combos Familiares</span>
+            </a>
+          </div>
+
+          <!-- Indicadores rápidos -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-orange-500/15 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display font-black text-2xl sm:text-3xl text-dorado-400">35 min</p>
+              <p class="text-xs text-crema-100/65">Delivery caliente</p>
+            </div>
+            <div>
+              <p class="font-display font-black text-2xl sm:text-3xl text-brasa-400">4.9 ★</p>
+              <p class="text-xs text-crema-100/65">+1,200 clientes felices</p>
+            </div>
+            <div>
+              <p class="font-display font-black text-2xl sm:text-3xl text-dorado-400">6 Cremas</p>
+              <p class="text-xs text-crema-100/65">Receta casera diaria</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen Hero con efecto rotisserie / anillo de fuego -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <!-- Anillo giratorio decorativo estilo spiedo -->
+          <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 border-dashed border-dorado-400/35 rotisserie-ring pointer-events-none"></div>
+          <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-red-600/30 via-brasa-500/25 to-dorado-400/20 blur-2xl pointer-events-none"></div>
+
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full p-3 bg-gradient-to-b from-dorado-400/40 via-brasa-600/40 to-carbon-900 ember-glow">
+            <!-- REEMPLAZAR ESTA IMAGEN CON TU FOTO REAL DE POLLO A LA BRASA -->
+            <img
+              src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x800/231914/FACC15?text=Pollo+a+la+Brasa+Karitos'"
+              alt="Pollo a la brasa dorado Pollería Karitos"
+              class="w-full h-full object-cover rounded-full border-4 border-carbon-950 shadow-2xl"
+            >
+            <!-- Etiqueta flotante de precio estrella -->
+            <div class="absolute -bottom-3 -left-2 sm:left-2 bg-carbon-900/95 backdrop-blur-md border border-dorado-400/50 rounded-2xl px-4 py-3 shadow-xl">
+              <span class="text-[11px] uppercase tracking-wider text-brasa-400 font-bold block">Especialidad</span>
+              <span class="font-display font-black text-lg text-crema-50">1 Pollo + Papas + Ensalada</span>
+              <span class="block text-dorado-400 font-extrabold text-sm">Desde S/ 116.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE PROMOCIONES CALIENTES -->
+  <section id="promociones" class="py-20 bg-carbon-900/70 border-y border-orange-500/15 relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-brasa-400 font-bold uppercase tracking-widest text-xs">Ofertas Directas del Horno</span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl mt-2">Promos que <span class="text-dorado-400">Queman</span></h2>
+        <p class="text-crema-100/70 mt-3 text-sm sm:text-base">Aprovecha nuestros combos especiales listos para compartir en familia o con amigos.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Promo 1 -->
+        <div class="reveal relative rounded-3xl overflow-hidden bg-gradient-to-br from-carbon-800 to-carbon-950 border border-dorado-400/35 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 group hover:border-dorado-400 transition-all">
+          <div class="w-full sm:w-44 h-44 rounded-2xl overflow-hidden shrink-0 relative">
+            <!-- REEMPLAZAR IMAGEN PROMO 1 -->
+            <img
+              src="https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/Gemini_Generated_Image_430o1p430o1p430o.jpeg"
+              onerror="this.src='https://placehold.co/600x600/231914/FACC15?text=Combo+Familiar'"
+              alt="Banquete Familiar Karitos"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            >
+            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shadow">-20% OFF</span>
+          </div>
+          <div class="flex-1 text-center sm:text-left space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-brasa-400">Combo Familiar Karitos</span>
+            <h3 class="font-display font-bold text-2xl text-crema-50">1 Pollo Entero + Chaufa + Gaseosa 1.5L</h3>
+            <p class="text-sm text-crema-100/70">Incluye papas fritas familiares, ensalada fresca y todas nuestras cremas caseras.</p>
+            <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-4">
+              <div>
+                <span class="text-xs line-through text-crema-100/40 block">Antes S/ 130.00</span>
+                <span class="font-display font-black text-2xl text-dorado-400">S/ 123.00</span>
+              </div>
+              <button onclick="addToCart('promo-familiar', 'Promo Banquete Familiar (1 Pollo + Chaufa + 1.5L)', 66.00)" class="px-5 py-2.5 rounded-xl bg-brasa-600 hover:bg-brasa-500 text-white font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Agregar Promo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo 2 -->
+        <div class="reveal relative rounded-3xl overflow-hidden bg-gradient-to-br from-carbon-800 to-carbon-950 border border-orange-500/30 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 group hover:border-dorado-400 transition-all">
+          <div class="w-full sm:w-44 h-44 rounded-2xl overflow-hidden shrink-0 relative">
+            <!-- REEMPLAZAR IMAGEN PROMO 2 -->
+            <img
+              src="https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/Gemini_Generated_Image_l6ti32l6ti32l6ti.jpeg"
+              onerror="this.src='https://placehold.co/600x600/231914/FB923C?text=Duo+Brasero'"
+              alt="Dúo Brasero Karitos"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            >
+            <span class="absolute top-2 left-2 bg-dorado-400 text-carbon-950 text-xs font-extrabold px-2.5 py-1 rounded-lg shadow">MÁS PEDIDO</span>
+          </div>
+          <div class="flex-1 text-center sm:text-left space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-brasa-400">Dúo Brasero</span>
+            <h3 class="font-display font-bold text-2xl text-crema-50">1/2 Pollo a la Brasa + 2 Chichas Moradas</h3>
+            <p class="text-sm text-crema-100/70">Porción generosa de papas doradas, ensalada clásica y 2 vasos grandes de chicha.</p>
+            <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-4">
+              <div>
+                <span class="text-xs line-through text-crema-100/40 block">Antes S/ 58.00</span>
+                <span class="font-display font-black text-2xl text-dorado-400">S/ 52.00</span>
+              </div>
+              <button onclick="addToCart('promo-duo', 'Promo Dúo Brasero (1/2 Pollo + 2 Chichas)', 36.00)" class="px-5 py-2.5 rounded-xl bg-brasa-600 hover:bg-brasa-500 text-white font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Agregar Promo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN NUESTRA CARTA INTERACTIVA -->
+  <section id="carta" class="py-24 relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-brasa-400 font-bold uppercase tracking-widest text-xs">Sabor Artesanal</span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl mt-2">Carta <span class="text-dorado-400">Pollería Karitos</span></h2>
+        <p class="text-crema-100/70 mt-3 text-sm sm:text-base">Elige tus platos favoritos, agrégalos a tu bolsa y envíanos tu pedido al instante.</p>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 reveal" id="categoryFilters">
+        <button onclick="filterMenu('todos')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-dorado-400 text-carbon-950 transition-all cursor-pointer">
+          Todos
+        </button>
+        <button onclick="filterMenu('brasas')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-carbon-800 text-crema-100 hover:bg-carbon-700 border border-orange-500/20 transition-all cursor-pointer">
+          Pollos a la Brasa
+        </button>
+        <button onclick="filterMenu('fusiones')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-carbon-800 text-crema-100 hover:bg-carbon-700 border border-orange-500/20 transition-all cursor-pointer">
+          Mostritos &amp; Piqueos
+        </button>
+        <button onclick="filterMenu('bebidas')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-carbon-800 text-crema-100 hover:bg-carbon-700 border border-orange-500/20 transition-all cursor-pointer">
+          Bebidas &amp; Cremas
+        </button>
+      </div>
+
+      <!-- Grid de Productos (Renderizado dinámicamente con JS) -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN EL SECRETO DE LA CASA (BRASAS Y CREMAS) -->
+  <section id="nosotros" class="py-20 bg-carbon-900/80 border-y border-orange-500/15 relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal relative">
+          <div class="rounded-3xl overflow-hidden border-2 border-orange-500/30 shadow-2xl">
+            <!-- REEMPLAZAR ESTA IMAGEN CON FOTO DE TU HORNO O LOCAL -->
+            <img
+              src="https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/Gemini_Generated_Image_geu5c9geu5c9geu5.jpeg"
+              onerror="this.src='https://placehold.co/800x600/231914/FACC15?text=Brasas+Karitos'"
+              alt="Fuego y brasas Pollería Karitos"
+              class="w-full h-80 sm:h-96 object-cover"
+            >
+          </div>
+          <div class="absolute -bottom-6 right-4 sm:right-8 bg-gradient-to-r from-brasa-600 to-red-700 text-white p-5 rounded-2xl shadow-xl max-w-xs">
+            <p class="font-display font-black text-xl">Macerado de 24 Horas</p>
+            <p class="text-xs text-crema-100/90 mt-1">Hierbas andinas, especias seleccionadas y el toque secreto de Karitos.</p>
+          </div>
+        </div>
+
+        <div class="reveal space-y-6">
+          <span class="text-brasa-400 font-bold uppercase tracking-widest text-xs">Tradición y Fuego</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl leading-tight">¿Por qué todos vuelven a <span class="text-dorado-400">Karitos</span>?</h2>
+          <p class="text-crema-100/75 leading-relaxed">
+            No usamos atajos. Encendemos nuestras brasas con carbón seleccionado para lograr esa piel crocante y dorada por fuera, manteniendo toda la jugosidad por dentro.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-carbon-800/80 border border-orange-500/15">
+              <i class="fa-solid fa-fire-burner text-brasa-500 text-2xl mb-2"></i>
+              <h4 class="font-bold text-crema-50">Dorado Uniforme</h4>
+              <p class="text-xs text-crema-100/65 mt-1">Cocción lenta al spiedo que sella los jugos naturales.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-carbon-800/80 border border-orange-500/15">
+              <i class="fa-solid fa-mortar-pestle text-dorado-400 text-2xl mb-2"></i>
+              <h4 class="font-bold text-crema-50">Ají Pollero Único</h4>
+              <p class="text-xs text-crema-100/65 mt-1">Preparado cada mañana con ingredientes frescos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN RESEÑAS DE CLIENTES -->
+  <section class="py-20 relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <span class="text-brasa-400 font-bold uppercase tracking-widest text-xs">Testimonios</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl mt-2">Lo que dicen nuestros <span class="text-dorado-400">Comensales</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal p-6 rounded-3xl bg-carbon-900 border border-orange-500/20 space-y-4">
+          <div class="text-dorado-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-sm text-crema-100/80 italic">"El mejor pollo a la brasa de la zona. Llega súper calientito, las papas no se ablandan y el ají de la casa es de otro nivel."</p>
+          <div class="flex items-center gap-3 pt-2">
+            <div class="w-10 h-10 rounded-full bg-brasa-600/30 text-dorado-400 font-bold flex items-center justify-center">CM</div>
+            <div>
+              <p class="font-bold text-sm">Raphael Aguilar Cervantes</p>
+              <p class="text-xs text-crema-100/50">Cliente frecuente</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal p-6 rounded-3xl bg-carbon-900 border border-orange-500/20 space-y-4">
+          <div class="text-dorado-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-sm text-crema-100/80 italic">"Pedimos el combo familiar el domingo y nos encantó. El pollo tiene ese olorcito a carbón auténtico y la chicha morada es natural."</p>
+          <div class="flex items-center gap-3 pt-2">
+            <div class="w-10 h-10 rounded-full bg-brasa-600/30 text-dorado-400 font-bold flex items-center justify-center">LR</div>
+            <div>
+              <p class="font-bold text-sm">Percy Edgar Quispe</p>
+              <p class="text-xs text-crema-100/50">Pedido por Delivery</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal p-6 rounded-3xl bg-carbon-900 border border-orange-500/20 space-y-4">
+          <div class="text-dorado-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-sm text-crema-100/80 italic">"El Mostrito Karitos es gigantesco y riquísimo. Excelente atención tanto en salón como por WhatsApp."</p>
+          <div class="flex items-center gap-3 pt-2">
+            <div class="w-10 h-10 rounded-full bg-brasa-600/30 text-dorado-400 font-bold flex items-center justify-center">JP</div>
+            <div>
+              <p class="font-bold text-sm">Carlos Alfredo Baca</p>
+              <p class="text-xs text-crema-100/50">Fan del Mostrito</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN UBICACIÓN, HORARIOS Y CONTACTO -->
+  <section id="ubicacion" class="py-20 bg-carbon-900/90 border-t border-orange-500/20 relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Tarjeta Dirección -->
+        <div class="reveal p-7 rounded-3xl bg-carbon-800/70 border border-orange-500/20 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brasa-600/20 text-brasa-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl">Nuestro Local</h3>
+          <p class="text-sm text-crema-100/75">Jr. Quillabamba N°150</p>
+          <p class="text-xs text-dorado-400 font-semibold">Salón acogedor &amp; Zona de recojo rápido</p>
+        </div>
+
+        <!-- Tarjeta Horarios -->
+        <div class="reveal p-7 rounded-3xl bg-carbon-800/70 border border-orange-500/20 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-dorado-400/20 text-dorado-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl">Horario de Brasas</h3>
+          <p class="text-sm text-crema-100/75">Lunes a Domingo: <strong>12:00 PM – 11:00 PM</strong></p>
+          <p class="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ¡Encendemos el horno todos los días!
+          </p>
+        </div>
+
+        <!-- Tarjeta Delivery Directo -->
+        <div class="reveal p-7 rounded-3xl bg-gradient-to-br from-brasa-600/25 to-carbon-800 border border-dorado-400/40 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl">Central Delivery</h3>
+          <p class="text-sm text-crema-100/80">Pedidos directos al <strong>+51 986 275 259</strong></p>
+          <button onclick="openDirectWhatsApp()" class="mt-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-dorado-400 hover:text-dorado-300 cursor-pointer">
+            <span>Escribir ahora</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-carbon-950 border-t border-orange-500/15 py-10 relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="logo-karitos.png" alt="Logo Karitos" class="h-11 w-auto object-contain">
+        <span class="font-display font-bold text-lg">Pollería <span class="text-dorado-400">Karitos</span></span>
+      </div>
+      <p class="text-xs text-crema-100/50 text-center">
+        © 2026 Pollería Karitos. Todos los derechos reservados. Sabor hecho a la brasa.
+      </p>
+      <div class="flex items-center gap-4 text-crema-100/70">
+        <button onclick="openQrModal()" class="text-xs font-bold text-dorado-400 hover:text-dorado-300 flex items-center gap-1.5 bg-carbon-900 px-3 py-1.5 rounded-xl border border-dorado-400/25 cursor-pointer">
+          <i class="fa-solid fa-qrcode"></i> Carta QR
+        </button>
+        <a href="#inicio" class="hover:text-dorado-400 transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook text-lg"></i></a>
+        <a href="#inicio" class="hover:text-dorado-400 transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-lg"></i></a>
+        <a href="#inicio" class="hover:text-dorado-400 transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok text-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE CARRITO / WHATSAPP -->
+  <button onclick="toggleCart()" aria-label="Abrir mi pedido" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-brasa-600 to-dorado-400 text-carbon-950 shadow-2xl shadow-brasa-600/40 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+    <i class="fa-solid fa-bag-shopping text-xl"></i>
+    <span id="floatingBadge" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-carbon-950">0</span>
+  </button>
+
+  <!-- OVERLAY Y DRAWER DEL CARRITO DE COMPRAS -->
+  <div id="cartOverlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-carbon-900 border-l border-orange-500/25 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl">
+    <!-- Cabecera del carrito -->
+    <div class="p-5 border-b border-orange-500/20 flex items-center justify-between bg-carbon-950">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-fire text-brasa-500 text-lg"></i>
+        <h3 class="font-display font-bold text-xl">Tu Pedido Karitos</h3>
+      </div>
+      <button onclick="toggleCart()" aria-label="Cerrar carrito" class="w-9 h-9 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-crema-100 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Lista de items agregados -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Opciones de Cremas, Método de Pago QR y Datos de Entrega -->
+    <div class="p-5 bg-carbon-950 border-t border-orange-500/20 space-y-3.5 max-h-[58vh] overflow-y-auto">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-dorado-400 mb-1.5">Cremas incluidas:</label>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <label class="inline-flex items-center gap-1.5 bg-carbon-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
+            <input type="checkbox" checked value="Mayonesa casera" class="crema-check accent-brasa-500"> Mayonesa
+          </label>
+          <label class="inline-flex items-center gap-1.5 bg-carbon-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
+            <input type="checkbox" checked value="Ají pollero" class="crema-check accent-brasa-500"> Ají Karitos
+          </label>
+          <label class="inline-flex items-center gap-1.5 bg-carbon-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
+            <input type="checkbox" value="Vinagreta" class="crema-check accent-brasa-500"> Vinagreta
+          </label>
+          <label class="inline-flex items-center gap-1.5 bg-carbon-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
+            <input type="checkbox" value="Ketchup / Mostaza" class="crema-check accent-brasa-500"> Ketchup
+          </label>
+        </div>
+      </div>
+
+      <!-- Selector de Método de Pago (Efectivo vs Yape/Plin QR) -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-dorado-400 mb-1.5">Método de Pago:</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="payCashBtn" onclick="selectPaymentMethod('efectivo')" class="py-2 px-3 rounded-xl border border-dorado-400 bg-dorado-400/15 text-dorado-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+            <i class="fa-solid fa-money-bill-wave"></i> Efectivo
+          </button>
+          <button type="button" id="payQrBtn" onclick="selectPaymentMethod('yape')" class="py-2 px-3 rounded-xl border border-orange-500/25 bg-carbon-800 text-crema-100/80 hover:border-purple-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+            <i class="fa-solid fa-qrcode text-purple-400"></i> Yape / Plin QR
+          </button>
+        </div>
+
+        <!-- Panel Desplegable QR de Pago Yape / Plin -->
+        <div id="yapeQrBox" class="hidden mt-3 p-3.5 rounded-2xl bg-gradient-to-br from-purple-950/70 via-carbon-900 to-teal-950/60 border border-purple-400/40 text-center space-y-2.5">
+          <div class="flex items-center justify-center gap-2 text-xs font-extrabold">
+            <span class="px-2 py-0.5 rounded bg-purple-600 text-white">YAPE</span>
+            <span class="px-2 py-0.5 rounded bg-teal-500 text-carbon-950">PLIN</span>
+            <span class="text-crema-100">Escanea para pagar</span>
+          </div>
+
+          <div class="mx-auto w-36 h-36 bg-white p-2 rounded-2xl shadow-lg flex items-center justify-center relative">
+            <!-- REEMPLAZA EL src DE ESTA IMAGEN CON TU QR REAL DE YAPE/PLIN O USA EL QR AUTOMÁTICO -->
+            <img
+              id="yapeQrImage"
+              src=""
+              alt="QR Yape Plin Pollería Karitos"
+              class="w-full h-full object-contain rounded-lg"
+            >
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-[11px] text-crema-100/75">Titular: <strong class="text-crema-50">Pollería Karitos</strong></p>
+            <div class="flex items-center justify-center gap-2">
+              <span id="yapePhoneDisplay" class="text-sm font-extrabold text-dorado-400 tracking-wide">986 275 259</span>
+              <button type="button" onclick="copyYapeNumber()" class="px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-dorado-400/30 text-[11px] font-bold text-crema-50 flex items-center gap-1 cursor-pointer">
+                <i class="fa-regular fa-copy text-dorado-400"></i> Copiar
+              </button>
+            </div>
+            <p class="text-[10px] text-crema-100/60">Adjunta tu captura de pago al abrirse WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <input id="customerAddress" type="text" placeholder="Tu nombre y dirección de entrega (o Mesa)" class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-800 border border-orange-500/25 text-sm text-crema-50 placeholder:text-crema-100/40 focus:outline-none focus:border-dorado-400">
+      </div>
+
+      <div class="flex items-center justify-between text-lg font-extrabold pt-1">
+        <span>Total a Pagar:</span>
+        <span id="cartTotal" class="font-display text-2xl text-dorado-400">S/ 0.00</span>
+      </div>
+
+      <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>Enviar Pedido por WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE CARTA QR PARA MESAS Y COMPARTIR -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-carbon-800 to-carbon-950 border-2 border-dorado-400/50 p-6 sm:p-8 text-center shadow-2xl ember-glow">
+      <button onclick="closeQrModal()" aria-label="Cerrar modal QR" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-carbon-900 border border-orange-500/25 text-crema-100 hover:text-dorado-400 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brasa-600/20 border border-brasa-500/40 text-brasa-400 text-xs font-extrabold uppercase tracking-wider mb-3">
+        <i class="fa-solid fa-fire-flame-curved"></i> Carta Digital Instantánea
+      </div>
+
+      <!-- Imagen del logo en el modal de QR -->
+      <div class="flex justify-center mb-2">
+        <img src="logo-karitos.png" alt="Logo Karitos" class="h-20 w-auto object-contain">
+      </div>
+
+      <h3 class="font-display font-black text-2xl sm:text-3xl text-crema-50">
+        Pollería <span class="text-dorado-400">Karitos</span>
+      </h3>
+      <p class="text-xs sm:text-sm text-crema-100/75 mt-1">
+        Escanea con la cámara de tu celular para abrir esta página web y pedir directo a tu mesa o delivery.
+      </p>
+
+      <!-- Contenedor Blanco del Código QR Generado -->
+      <div class="my-5 mx-auto w-56 h-56 bg-white p-3.5 rounded-3xl shadow-xl border-4 border-dorado-400 flex items-center justify-center">
+        <div id="menuQrContainer" class="flex items-center justify-center"></div>
+      </div>
+
+      <!-- Campo editable de URL para que puedas probar o personalizar el enlace de tu web publicada -->
+      <div class="mb-4 text-left">
+        <label for="qrCustomUrlInput" class="block text-[11px] font-bold uppercase tracking-wider text-dorado-400 mb-1">
+          Enlace web al que lleva este QR:
+        </label>
+        <div class="flex gap-1.5">
+          <input
+            id="qrCustomUrlInput"
+            type="url"
+            oninput="updateMenuQrUrl(this.value)"
+            placeholder="https://polleriakaritos.com"
+            class="flex-1 text-xs text-crema-50 font-mono bg-carbon-950/90 px-3 py-2 rounded-xl border border-orange-500/25 focus:outline-none focus:border-dorado-400"
+          >
+          <button type="button" onclick="resetQrToCurrentPage()" title="Usar dirección actual de esta página" class="px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-orange-500/25 text-dorado-400 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </div>
+        <p id="qrLocalWarning" class="hidden text-[11px] text-amber-300/90 mt-1.5 leading-snug">
+          <i class="fa-solid fa-circle-info"></i> Estás en vista previa/local. Cuando subas tu archivo <code class="text-dorado-300">index.html</code> a internet, el QR tomará automáticamente tu enlace público.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="downloadMenuQr()" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-dorado-400 to-brasa-500 text-carbon-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all cursor-pointer">
+          <i class="fa-solid fa-download"></i> Descargar QR
+        </button>
+        <button onclick="copyWebLink()" class="py-3 px-4 rounded-2xl bg-carbon-800 hover:bg-carbon-700 border border-orange-500/30 text-crema-50 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <i class="fa-solid fa-link text-dorado-400"></i> Copiar Enlace
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST AL AGREGAR PRODUCTO -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-carbon-800 border border-dorado-400/60 text-crema-50 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-fire text-dorado-400"></i>
+    <span id="toastText" class="text-sm font-bold">Agregado a tu pedido</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE POLLERÍA KARITOS (Fácil de editar por ti)
+    // =========================================================================
+    const WHATSAPP_NUMBER = "51986275259"; // <-- Cambia este número por tu WhatsApp real (con código de país 51)
+    const YAPE_PLIN_NUMBER = "986 275 259"; // <-- Número que aparece para Yape / Plin
+    const CUSTOM_YAPE_QR_IMAGE = ""; // <-- OPCIONAL: Pega aquí la URL de la foto real de tu QR de Yape/Plin (si lo dejas vacío se genera uno automáticamente)
+    const PUBLIC_WEBSITE_URL = ""; // <-- OPCIONAL: Si ya tienes tu dominio (ej. "https://polleriakaritos.com"), pégalo aquí; si lo dejas vacío usará la URL de esta página automáticamente
+
+    // Catálogo de platos de la carta (reemplaza las imágenes con las tuyas cuando gustes)
+    const menuItems = [
+      {
+        id: 'pollo-entero',
+        name: '1 Pollo a la Brasa Entero',
+        category: 'brasas',
+        price: 116.00,
+        badge: 'Clásico Karitos',
+        desc: 'Pollo entero dorado al carbón + porción familiar de papas fritas crocantes, ensalada fresca y cremas.',
+        image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'medio-pollo',
+        name: '1/2 Pollo a la Brasa',
+        category: 'brasas',
+        price: 58.00,
+        badge: 'Ideal para 2',
+        desc: 'Medio pollo jugoso macerado 24h con papas doradas, ensalada clásica y ají pollero de la casa.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/image_a43350ba.jpg'
+      },
+      {
+        id: 'cuarto-pollo',
+        name: '1/4 Pollo a la Brasa (Pecho o Pierna)',
+        category: 'brasas',
+        price: 29.00,
+        badge: 'Personal',
+        desc: 'Cuarto de pollo a la brasa con abundante papa frita, ensalada fresca y cremas.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/image_9bd007e5.jpg'
+      },
+      {
+        id: 'mostrito-karitos',
+        name: 'Mostrito Karitos Full Brasa',
+        category: 'fusiones',
+        price: 35.00,
+        badge: 'Contundente',
+        desc: '1/4 de pollo a la brasa + porción generosa de arroz chaufa al wok, papas fritas y cremas.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/image_dd718bf5.jpg'
+      },
+      {
+        id: 'alitas-bbq-brasa',
+        name: 'Alitas a la Brasa BBQ (10 und.)',
+        category: 'fusiones',
+        price: 24.00,
+        badge: 'Para Picar',
+        desc: 'Alitas doradas al carbón bañadas en salsa BBQ ahumada o picante, acompañadas de papas.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/image_2c3bea4c.jpg'
+      },
+      {
+        id: 'salchipapa-brasa',
+        name: 'Salchipapa a la Brasa Karitos',
+        category: 'fusiones',
+        price: 25.00,
+        badge: 'Favorito',
+        desc: 'Papas amarillas crocantes, salchicha frankfurter a la parrilla, pollo deshilachado a la brasa y huevo.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/image_45eeb764.jpg'
+      },
+      {
+        id: 'chicha-jarra',
+        name: 'Jarra de Chicha Morada Natural (1L)',
+        category: 'bebidas',
+        price: 10.00,
+        badge: '100% Natural',
+        desc: 'Preparada con maíz morado, piña, canela, clavo de olor y un toque de limón fresco.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/Gemini_Generated_Image_dm7kkydm7kkydm7k.jpeg'
+      },
+      {
+        id: 'maracuya-jarra',
+        name: 'Jarra de Maracuyá Helada (1L)',
+        category: 'bebidas',
+        price: 10.00,
+        badge: 'Refrescante',
+        desc: 'Jugo natural de maracuyá bien helado, perfecto para acompañar tu pollo a la brasa.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/Gemini_Generated_Image_k7hk56k7hk56k7hk.jpeg'
+      },
+      {
+        id: 'gaseosa-15',
+        name: 'Inca Kola / Coca-Cola 1.5L',
+        category: 'bebidas',
+        price: 10.00,
+        badge: 'Helada',
+        desc: 'Botella familiar de 1.5 litros helada para compartir en la mesa.',
+        image: 'https://6b16d8faee1dd4e949019cb2.imgix.net/sandbox/image_b1aa3cdb.jpg'
+      }
+    ];
+
+    // Estado de la aplicación
+    let cart = [];
+    let selectedPayment = 'efectivo';
+    let menuQrInstance = null;
+
+    // =========================================================================
+    // RENDERIZADO DE LA CARTA Y FILTROS
+    // =========================================================================
+    function renderMenu(category = 'todos') {
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+
+      const filtered = category === 'todos'
+        ? menuItems
+        : menuItems.filter(item => item.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="menu-card rounded-3xl bg-carbon-900 border border-orange-500/20 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-52 overflow-hidden bg-carbon-800">
+              <img
+                src="${item.image}"
+                onerror="this.src='https://placehold.co/700x500/231914/FACC15?text=${encodeURIComponent(item.name)}'"
+                alt="${item.name}"
+                class="menu-img w-full h-full object-cover"
+              >
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-carbon-950/85 backdrop-blur-md border border-dorado-400/40 text-dorado-300 text-[11px] font-extrabold uppercase tracking-wider">
+                ${item.badge}
+              </span>
+            </div>
+
+            <div class="p-6 space-y-2.5">
+              <h3 class="font-display font-bold text-xl text-crema-50 leading-snug">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-crema-100/70 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-orange-500/10">
+            <div>
+              <span class="text-[11px] text-crema-100/50 block">Precio</span>
+              <span class="font-display font-black text-2xl text-dorado-400">S/ ${item.price.toFixed(2)}</span>
+            </div>
+            <button
+              onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price})"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-brasa-600 to-red-700 hover:from-brasa-500 hover:to-red-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-brasa-600/25 flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+            >
+              <i class="fa-solid fa-plus"></i> Agregar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterMenu(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-dorado-400', 'text-carbon-950');
+        btn.classList.add('bg-carbon-800', 'text-crema-100');
+      });
+
+      const activeBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn =>
+        btn.getAttribute('onclick')?.includes(`'${category}'`)
+      );
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'bg-dorado-400', 'text-carbon-950');
+        activeBtn.classList.remove('bg-carbon-800', 'text-crema-100');
+      }
+
+      renderMenu(category);
+    }
+
+    // =========================================================================
+    // CARRITO DE COMPRAS Y ENVÍO POR WHATSAPP
+    // =========================================================================
+    function addToCart(id, name, price) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`🔥 ${name} agregado`);
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotal');
+      const badge = document.getElementById('cartBadge');
+      const floatingBadge = document.getElementById('floatingBadge');
+
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      if (badge) badge.textContent = totalCount;
+      if (floatingBadge) floatingBadge.textContent = totalCount;
+      if (totalEl) totalEl.textContent = `S/ ${totalAmount.toFixed(2)}`;
+
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-carbon-800 text-brasa-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-drumstick-bite"></i>
+            </div>
+            <p class="font-display font-bold text-lg text-crema-50">Tu bolsa está vacía</p>
+            <p class="text-xs text-crema-100/60 max-w-xs">Agrega un pollo a la brasa, un mostrito o nuestras promociones calientes desde la carta.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-carbon-800/80 border border-orange-500/20 flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-sm text-crema-50 truncate">${item.name}</p>
+            <p class="text-xs text-dorado-400 font-semibold">S/ ${(item.price * item.qty).toFixed(2)}</p>
+          </div>
+          <div class="flex items-center gap-2 bg-carbon-950 px-2 py-1 rounded-xl border border-orange-500/20">
+            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-lg hover:bg-carbon-800 text-crema-100 text-xs font-bold cursor-pointer">-</button>
+            <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-lg hover:bg-carbon-800 text-dorado-400 text-xs font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (!drawer || !overlay) return;
+
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPayment = method;
+      const cashBtn = document.getElementById('payCashBtn');
+      const qrBtn = document.getElementById('payQrBtn');
+      const yapeBox = document.getElementById('yapeQrBox');
+
+      if (!cashBtn || !qrBtn || !yapeBox) return;
+
+      if (method === 'yape') {
+        qrBtn.className = "py-2 px-3 rounded-xl border border-purple-400 bg-purple-500/20 text-purple-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer";
+        cashBtn.className = "py-2 px-3 rounded-xl border border-orange-500/25 bg-carbon-800 text-crema-100/80 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer";
+        yapeBox.classList.remove('hidden');
+      } else {
+        cashBtn.className = "py-2 px-3 rounded-xl border border-dorado-400 bg-dorado-400/15 text-dorado-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer";
+        qrBtn.className = "py-2 px-3 rounded-xl border border-orange-500/25 bg-carbon-800 text-crema-100/80 hover:border-purple-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer";
+        yapeBox.classList.add('hidden');
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        showToast("⚠️ Agrega al menos un plato a tu pedido");
+        return;
+      }
+
+      const addressInput = document.getElementById('customerAddress');
+      const address = addressInput ? addressInput.value.trim() : "";
+      const cremas = Array.from(document.querySelectorAll('.crema-check:checked')).map(c => c.value);
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      let message = `🔥 *NUEVO PEDIDO - POLLERÍA KARITOS* 🔥\n\n`;
+      cart.forEach(item => {
+        message += `• ${item.qty}x ${item.name} — S/ ${(item.price * item.qty).toFixed(2)}\n`;
+      });
+      message += `\n🥣 *Cremas:* ${cremas.length > 0 ? cremas.join(', ') : 'Sin cremas'}`;
+      message += `\n💳 *Pago:* ${selectedPayment === 'yape' ? 'Yape / Plin QR (Adjunto captura)' : 'Efectivo'}`;
+      if (address) {
+        message += `\n📍 *Cliente / Dirección:* ${address}`;
+      }
+      message += `\n\n💰 *TOTAL: S/ ${total.toFixed(2)}*`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    function openDirectWhatsApp() {
+      const text = "🔥 ¡Hola Pollería Karitos! Quisiera hacer una consulta / pedido.";
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+
+      toastText.textContent = text;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // FUNCIONALIDAD DE CÓDIGOS QR (CARTA PARA MESAS Y PAGO YAPE / PLIN)
+    // =========================================================================
+    let activeMenuQrUrl = "";
+
+    function getBestPageUrl() {
+      if (PUBLIC_WEBSITE_URL.trim() !== "") {
+        return PUBLIC_WEBSITE_URL.trim();
+      }
+      // Si la página está dentro de un iframe o vista previa, intenta leer la URL superior accesible o la actual
+      let detectedUrl = window.location.href;
+      try {
+        if (window.top && window.top.location && window.top.location.href && !window.top.location.href.startsWith('about:')) {
+          detectedUrl = window.top.location.href;
+        }
+      } catch (e) {
+        detectedUrl = window.location.href;
+      }
+      // Limpia hashes innecesarios para que lleve directo al inicio de tu web
+      return detectedUrl.split('#')[0];
+    }
+
+    function renderMenuQrCode(targetUrl) {
+      const qrContainer = document.getElementById('menuQrContainer');
+      const urlInput = document.getElementById('qrCustomUrlInput');
+      const localWarning = document.getElementById('qrLocalWarning');
+
+      activeMenuQrUrl = targetUrl || getBestPageUrl();
+      if (urlInput && urlInput.value !== activeMenuQrUrl) {
+        urlInput.value = activeMenuQrUrl;
+      }
+
+      // Mostrar aviso amigable si aún no está alojada en un dominio público https
+      if (localWarning) {
+        const isLocalOrPreview = activeMenuQrUrl.startsWith('file://') ||
+          activeMenuQrUrl.startsWith('about:') ||
+          activeMenuQrUrl.includes('localhost') ||
+          activeMenuQrUrl.includes('127.0.0.1');
+        localWarning.classList.toggle('hidden', !isLocalOrPreview);
+      }
+
+      if (qrContainer && typeof QRCode !== 'undefined') {
+        qrContainer.innerHTML = '';
+        menuQrInstance = new QRCode(qrContainer, {
+          text: activeMenuQrUrl,
+          width: 192,
+          height: 192,
+          colorDark: "#0D0907",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    function updateMenuQrUrl(newUrl) {
+      const cleaned = newUrl.trim();
+      if (cleaned.length > 0) {
+        renderMenuQrCode(cleaned);
+      }
+    }
+
+    function resetQrToCurrentPage() {
+      const pageUrl = getBestPageUrl();
+      renderMenuQrCode(pageUrl);
+      showToast("🔄 QR actualizado a la dirección de esta web");
+    }
+
+    function initQrFeatures() {
+      // 1. Generar QR de la Carta Digital apuntando a esta página web
+      renderMenuQrCode(getBestPageUrl());
+
+      // 2. Configurar QR de Yape / Plin en el carrito
+      const phoneDisplay = document.getElementById('yapePhoneDisplay');
+      if (phoneDisplay) phoneDisplay.textContent = YAPE_PLIN_NUMBER;
+
+      const yapeImg = document.getElementById('yapeQrImage');
+      if (yapeImg) {
+        if (CUSTOM_YAPE_QR_IMAGE.trim() !== "") {
+          yapeImg.src = CUSTOM_YAPE_QR_IMAGE.trim();
+        } else {
+          // Genera un QR escaneable temporal con los datos de pago mientras subes tu imagen oficial de Yape/Plin
+          const tempContainer = document.createElement('div');
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(tempContainer, {
+              text: `YAPE/PLIN POLLERIA KARITOS: ${YAPE_PLIN_NUMBER.replace(/\s+/g, '')}`,
+              width: 140,
+              height: 140,
+              colorDark: "#4C1D95",
+              colorLight: "#FFFFFF"
+            });
+            setTimeout(() => {
+              const canvas = tempContainer.querySelector('canvas');
+              const img = tempContainer.querySelector('img');
+              if (canvas) yapeImg.src = canvas.toDataURL('image/png');
+              else if (img) yapeImg.src = img.src;
+            }, 60);
+          }
+        }
+      }
+    }
+
+    function copyWebLink() {
+      copyTextFallback(activeMenuQrUrl || getBestPageUrl(), "🔗 Enlace de la página copiado");
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) {
+        renderMenuQrCode(activeMenuQrUrl || getBestPageUrl());
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function downloadMenuQr() {
+      const qrCanvas = document.querySelector('#menuQrContainer canvas');
+      const qrImg = document.querySelector('#menuQrContainer img');
+      const source = qrCanvas ? qrCanvas.toDataURL("image/png") : (qrImg ? qrImg.src : null);
+
+      if (!source) {
+        showToast("⚠️ No se pudo generar la imagen QR");
+        return;
+      }
+
+      // Crear una tarjeta estilizada lista para imprimir en las mesas
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 600;
+      exportCanvas.height = 760;
+      const ctx = exportCanvas.getContext('2d');
+
+      // Fondo oscuro carbón
+      ctx.fillStyle = '#0D0907';
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      // Borde dorado
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, exportCanvas.width - 40, exportCanvas.height - 40);
+
+      // Título superior
+      ctx.fillStyle = '#FACC15';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('POLLERÍA KARITOS', 300, 100);
+
+      ctx.fillStyle = '#FB923C';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('EL VERDADERO SABOR A LA BRASA', 300, 138);
+
+      // Recuadro blanco para el QR
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(115, 175, 370, 370, 28);
+      ctx.fill();
+
+      const img = new Image();
+      img.onload = function () {
+        ctx.drawImage(img, 140, 200, 320, 320);
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText('ESCANEA NUESTRA CARTA', 300, 610);
+
+        ctx.fillStyle = '#FDE047';
+        ctx.font = '18px sans-serif';
+        ctx.fillText('Pide directo a tu mesa o por Delivery', 300, 650);
+
+        const link = document.createElement('a');
+        link.download = 'Carta-QR-Polleria-Karitos.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
+        showToast("📥 Tarjeta QR descargada lista para imprimir");
+      };
+      img.src = source;
+    }
+
+    function copyTextFallback(text, successMessage) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage);
+        }).catch(() => {
+          legacyCopy(text, successMessage);
+        });
+      } else {
+        legacyCopy(text, successMessage);
+      }
+    }
+
+    function legacyCopy(text, successMessage) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (e) {
+        showToast("⚠️ No se pudo copiar automáticamente");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyYapeNumber() {
+      copyTextFallback(YAPE_PLIN_NUMBER.replace(/\s+/g, ''), "📋 Número Yape/Plin copiado");
+    }
+
+    // =========================================================================
+    // ANIMACIONES: CHISPAS / ASCUAS FLOTANTES Y REVELADO AL HACER SCROLL
+    // =========================================================================
+    function initEmberCanvas() {
+      const canvas = document.getElementById('emberCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const embers = Array.from({ length: 38 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.9 + 0.35,
+        driftX: (Math.random() - 0.5) * 0.6,
+        alpha: Math.random() * 0.7 + 0.25,
+        color: Math.random() > 0.4 ? '#F97316' : '#FACC15'
+      }));
+
+      function animateEmbers() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        embers.forEach(p => {
+          p.y -= p.speedY;
+          p.x += p.driftX + Math.sin(p.y * 0.015) * 0.25;
+
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = '#EA580C';
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(animateEmbers);
+      }
+
+      animateEmbers();
+    }
+
+    // =========================================================================
+    // REVELADO AL HACER SCROLL
+    // =========================================================================
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach(el => observer.observe(el));
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu('todos');
+      updateCartUI();
+      initQrFeatures();
+      initEmberCanvas();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
